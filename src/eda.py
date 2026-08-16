@@ -48,7 +48,7 @@ def plot_target_distribution(df):
     plt.tight_layout()
     plt.savefig(FIG_DIR / "concentration_distribution.png", dpi=150)
     plt.close()
-    print("✅ Saved: concentration_distribution.png")
+    print("Saved: concentration_distribution.png")
 
 def plot_correlation_matrix(df):
     """Correlation heatmap of numeric features."""
