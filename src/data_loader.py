@@ -212,7 +212,7 @@ def load_data(validate=True):
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     out = PROCESSED_DIR / "final_dataset.parquet"
     df.to_parquet(out, index=False)
-    print(f"\n✅ Saved {len(df):,} rows to {out}")
+    print(f"\n Saved {len(df):,} rows to {out}")
     return df, features
 
 def _validate(df):
@@ -229,7 +229,7 @@ def _validate(df):
         for col, cnt in missing.items():
             print(f"  {col}: {cnt:,} ({cnt/len(df)*100:.1f}%)")
     else:
-        print("\n✅ No missing values!")
+        print("\n No missing values!")
     if (df["concentration"] < 0).any():
         raise ValueError("Negative concentrations!")
     print(f"\nTarget range: {df['log_concentration'].min():.2f} to {df['log_concentration'].max():.2f}")
