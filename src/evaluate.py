@@ -85,7 +85,7 @@ def select_best(best):
     src = MODEL_DIR / fname_map[model_name]
     if src.exists():
         shutil.copy2(src, MODEL_DIR / "best_model.pkl")
-        print(f"\n✅ Copied best model to {MODEL_DIR / 'best_model.pkl'}")
+        print(f"\n Copied best model to {MODEL_DIR / 'best_model.pkl'}")
     meta = {
         "model": model_name,
         "RMSE": float(best["RMSE"]),
@@ -94,7 +94,7 @@ def select_best(best):
     }
     with open(MODEL_DIR / "best_model_metadata.json", "w") as f:
         json.dump(meta, f, indent=4)
-    print(f"\n✅ Best model: {model_name} (RMSE: {best['RMSE']:.4f})")
+    print(f"\n Best model: {model_name} (RMSE: {best['RMSE']:.4f})")
 
 def plot_comparison(df):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12,5))
